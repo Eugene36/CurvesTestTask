@@ -1,7 +1,4 @@
-﻿# CMakeList.txt: проект CMake для CurvesTestTask; включите исходный код и определения,
-# укажите здесь логику для конкретного проекта.
-#
-cmake_minimum_required (VERSION 3.10)
+﻿cmake_minimum_required (VERSION 3.10)
 
 # Включение горячей перезагрузки для компиляторов MSVC, если поддерживается.
 if (POLICY CMP0141)
@@ -11,11 +8,15 @@ endif()
 
 project ("CurvesTestTask")
 
+add_library(curvesLib STATIC curvesLib.cpp)
+
 # Добавьте источник в исполняемый файл этого проекта.
-add_executable (CurvesTestTask "CurvesTestTask.cpp" "CurvesTestTask.h")
+add_executable (CurvesTestTask "CurvesTestTask.cpp")
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET CurvesTestTask PROPERTY CXX_STANDARD 20)
-endif()
+set_property(TARGET CurvesTestTask PROPERTY CXX_STANDARD 17)
 
-# TODO: Добавьте тесты и целевые объекты, если это необходимо.
+target_link_libraries(CurvesTestTask curvesLib)
+
+target_include_directories( curvesLib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories( CurvesTestTask PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
