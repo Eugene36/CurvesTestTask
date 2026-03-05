@@ -1,6 +1,7 @@
 #pragma once
 #define _USE_MATH_DEFINES
 #include <iostream>
+#include <vector>
 
 namespace CurvesLib
 {
@@ -114,4 +115,10 @@ namespace CurvesLib
 			return "Circle";
 		}
 	};
+
+	std::vector<std::shared_ptr<Curve>> generateCurves();
+
+	void printCurves(std::vector<std::shared_ptr<Curve>>& curves, double t);
+
+	std::vector<std::shared_ptr<Circle>> getCircles(std::vector<std::shared_ptr<Curve>>& curves);
 };
