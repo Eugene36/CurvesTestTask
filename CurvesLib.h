@@ -9,7 +9,7 @@ namespace CurvesLib
 	{
 		double x, y, z;
 		
-		explicit MyVector3D(double x, double y, double z) : x(x), y(y), z(z) {};
+		explicit MyVector3D(double v1, double v2, double v3) : x(v1), y(v2), z(v3) {};
 	};
 
 	class Curve {
@@ -19,10 +19,12 @@ namespace CurvesLib
 
 		virtual MyVector3D get_derivative(double t) const = 0;
 
+		virtual std::string get_type() const = 0;
+
 		virtual ~Curve() = default;
 	};
 
-	class Helix : Curve {
+	class Helix : public Curve {
 	private:
 
 		double radius;
@@ -37,6 +39,7 @@ namespace CurvesLib
 				throw std::invalid_argument("Helix's step must be positive");
 			radius = r;
 			step = s;
+			std::cout << "New Helix with radius - " << radius << " and step - " << step << std::endl;
 		}	
 
 		MyVector3D get_point(double t) const override {
@@ -46,9 +49,13 @@ namespace CurvesLib
 		MyVector3D get_derivative(double t) const override {
 			return MyVector3D(-radius * sin(t), radius * cos(t), step / (2.0 * M_PI));
 		}
+
+		std::string get_type() const override {
+			return "Helix";
+		}
 	};
 
-	class Ellipse : Curve {
+	class Ellipse : public Curve {
 	private:
 
 		double radiusX;
@@ -61,6 +68,7 @@ namespace CurvesLib
 				throw std::invalid_argument("Ellipse's radii must be positive");
 			radiusX = r1;
 			radiusY = r2;
+			std::cout << "New Ellipse with radiusX - " << radiusX << " and radiusY - " << radiusY << std::endl;
 		}
 
 		MyVector3D get_point(double t) const override {
@@ -70,9 +78,13 @@ namespace CurvesLib
 		MyVector3D get_derivative(double t) const override {
 			return MyVector3D(-radiusX * sin(t), radiusY * cos(t), 0.0);
 		}
+
+		std::string get_type() const override {
+			return "Ellipse";
+		}
 	};
 
-	class Circle : Curve {
+	class Circle : public Curve {
 	private:
 
 		double radius;
@@ -83,6 +95,7 @@ namespace CurvesLib
 			if (rad <= 0.0)
 				throw std::invalid_argument("Circle's radius must be positive");
 			radius = rad;
+			std::cout << "New Circle with radius - " << radius << std::endl; // Also helps to look for copies
 		}
 
 		MyVector3D get_point(double t) const override {
@@ -92,5 +105,13 @@ namespace CurvesLib
 		MyVector3D get_derivative(double t) const override {
 			return MyVector3D(-radius * sin(t), radius * cos(t), 0);
 		}
+
+		double get_radius() const {
+			return radius;
+		}
+
+		std::string get_type() const override {
+			return "Circle";
+		}
 	};
-}
+};
